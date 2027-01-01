@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sayfara: not defteri ve gizli albüm</title>
+<meta name="claude:search" content="Sayfara mobil uygulamasının Türkçe tanıtım sitesi. İlk ekranda çalışan bir telefon var: notlarda arama yapılır, deneme kodu yazılınca şifreli fotoğraf albümü açılır. Mor, lacivert ve turuncu geniş alanlar, biçimlenebilen örnek not, gizlilik tablosu ve sorular. App landing page, photo vault, notes app website.">
+<meta name="description" content="Notlarını yaz, fotoğraflarını AES-256 ile şifrelenen albümünde sakla. Üyelik yok, sunucu yok. Kodunu arama kutusuna yazınca albümün açılır.">
+<meta name="theme-color" content="#a685ff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Sayfara: not defteri ve gizli albüm">
+<meta property="og:description" content="Sade bir not defteri. İçinde, yalnızca senin kodunla açılan şifreli bir albüm.">
+<meta property="og:url" content="https://emreakdemir12.github.io/sayfara-web/">
+<meta property="og:image" content="https://emreakdemir12.github.io/sayfara-web/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://emreakdemir12.github.io/sayfara-web/">
+<link rel="icon" href="img/sayfara-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-512.png">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="magaza.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Sayfara","applicationCategory":"ProductivityApplication","operatingSystem":"iOS","inLanguage":["tr","en","de","es","fr"],"description":"İçinde şifreli bir fotoğraf albümü olan sade bir not defteri."}
+</script>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<svg hidden aria-hidden="true">
+  <symbol id="isaret" viewBox="20 16 60 68"><path d="M74 20H41L25 36L41 39.84L45 36H74Z" fill="currentColor"/><path d="M26 80H59L75 64L59 60.16L55 64H26Z" fill="currentColor"/><path d="M25 36L75 48V64L25 52Z" fill="#fff"/></symbol>
+  <symbol id="kilit" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="igne" viewBox="0 0 24 24"><path d="M8 3h8l-1 7 3 3.5H6L9 10zM12 13.500v7.500" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <nav aria-label="Ana menü">
+    <a class="logo" href="#ust"><svg aria-hidden="true"><use href="#isaret"/></svg>Sayfara</a>
+    <div class="links">
+      <a href="#notlar">Notlar</a>
+      <a href="#album">Albüm</a>
+      <a href="#gizlilik">Gizlilik</a>
+      <a href="#sorular">Sorular</a>
+      <a class="store pill" href="#">İndir</a>
+    </div>
+  </nav>
+</header>
+
+<main id="icerik">
+<section class="hero" id="ust">
+  <div class="say">
+    <h1>Not defterinin içinde şifreli bir albüm</h1>
+    <p class="lead">Albüme giden bir düğme yok. Kendi belirlediğin kodu arama kutusuna yazarsın, fotoğrafların açılır.</p>
+    <div class="acts">
+      <a class="btn store" href="#">App Store’dan indir</a>
+      <button class="btn line" id="oynat" type="button">Kodu yaz, albümü aç</button>
+    </div>
+    <p class="msg" role="status"></p>
+    <p class="hint">Ya da telefondaki kutuya kendin yaz. Deneme kodu: <b translate="no">mavi27</b></p>
+  </div>
+
+  <div class="stage">
+    <svg class="mark" aria-hidden="true"><use href="#isaret"/></svg>
+    <div class="phone" id="telefon" role="group" aria-label="Sayfara uygulamasının çalışan örneği">
+      <div class="bar" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 44 14"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3z" fill="currentColor"/><rect x="20" y="2.500" width="20" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="22" y="4.500" width="14" height="6" rx="1.500" fill="currentColor"/><path d="M42 6v3" stroke="currentColor" stroke-width="1.500"/></svg></div>
+
+      <div class="view" id="v-notlar">
+        <div class="row end"><button class="chip" id="tema" type="button" aria-pressed="false">Koyu tema</button></div>
+        <h2 tabindex="-1">Notlar</h2>
+        <form id="arama" autocomplete="off">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <label class="sr" for="kutu">Notlarda ara ya da deneme kodunu yaz</label>
+          <input id="kutu" type="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Notlarda ara">
+          <button type="submit">Ara</button>
+        </form>
+        <div class="scrolls" id="liste"></div>
+      </div>
+
+      <div class="view" id="v-not" hidden>
+        <div class="row"><button class="back" id="geri" type="button">Notlar</button></div>
+        <h2 tabindex="-1" id="not-ad"></h2>
+        <p id="not-metin"></p>
+      </div>
+
+      <div class="view" id="v-album" hidden>
+        <div class="row end"><button class="chip" id="kilitle" type="button"><svg aria-hidden="true"><use href="#kilit"/></svg>Kilitle</button></div>
+        <h2 tabindex="-1">Albüm</h2>
+        <p class="count">12 fotoğraf, yalnızca bu telefonda ve şifreli</p>
+        <div class="grid" id="fotolar" role="img" aria-label="Albümdeki on iki çizim: deniz, dağlar, lale tarlası, gece şehri, balonlar, deniz feneri, orman, kahve, karlı ev, plaj, çöl ve göl"></div>
+      </div>
+      <p class="sr" id="durum" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="notes" id="notlar">
+  <div class="in two">
+    <div>
+      <h2>Önce iyi bir not defteri</h2>
+      <p class="lead">Yaz, biçimlendir, ara. Buradaki not gerçek: metni seç, düğmelere bas.</p>
+      <dl class="facts">
+        <div><dt>Sabitle</dt><dd>Sık açtığın notlar listenin başında durur.</dd></div>
+        <div><dt>Nota ayrı şifre</dt><dd>Kapı kodu gibi notları tek tek kilitlersin.</dd></div>
+        <div><dt>Arşivle</dt><dd>Arşivde 30 gün açmadığın not silinir. Süreyi değiştirebilir ya da kapatabilirsin.</dd></div>
+        <div><dt>Dışa aktar</dt><dd>Notların sana ait, istediğinde dosya olarak alırsın.</dd></div>
+      </dl>
+      <p class="langs">Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca. Açık ve koyu tema.</p>
+    </div>
+    <div class="paper">
+      <div class="tools" role="toolbar" aria-label="Biçim">
+        <button type="button" data-c="bold" aria-label="Kalın"><b>B</b></button>
+        <button type="button" data-c="italic" aria-label="Eğik"><i>I</i></button>
+        <button type="button" data-c="underline" aria-label="Altı çizili"><u>U</u></button>
+        <button type="button" data-c="strikeThrough" aria-label="Üstü çizili"><s>S</s></button>
+        <button type="button" data-c="hiliteColor" data-v="#ffe27a" aria-label="Vurgula"><mark>A</mark></button>
+        <button type="button" data-c="insertUnorderedList" aria-label="Liste"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="edit" id="kagit" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Örnek not, düzenlenebilir" spellcheck="false">
+        <h3>Kaş tatili</h3>
+        <p>4 gece, cuma sabahı yola çıkış</p>
+        <ul><li>Tekne turu için ara</li><li>Dalış gözlüğü al</li><li>Kitapları indir</li></ul>
+        <p><span style="background-color:#ffe27a">Uçuş 09.40, iki saat önce orada ol</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="album" id="album">
+  <div class="in">
+    <h2>Albüm kendini kilitler</h2>
+    <dl class="six">
+      <div><dt>Çıkınca kilitlenir</dt><dd>Başka uygulamaya geçersen albüm kapanır, dönünce notları görürsün.</dd></div>
+      <div><dt>Önizlemede görünmez</dt><dd>Son uygulamalar ekranında albümün içi gizlenir.</dd></div>
+      <div><dt>Yüzüstü koy, kilitlensin</dt><dd>Ayarlardan açarsan telefonu masaya ters çevirmen yeter.</dd></div>
+      <div><dt>Yanlış kod belli etmez</dt><dd>Kod tutmazsa yalnızca “Eşleşen not yok” yazar.</dd></div>
+      <div><dt>Kurtarma kodu</dt><dd>Kurulumda verilir. Gizli kodunu unutursan bununla girersin.</dd></div>
+      <div><dt>Şifreli yedek</dt><dd>Albümün tek dosya olur, yerini sen seçersin. Kodsuz açılmaz.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="privacy" id="gizlilik">
+  <div class="in two">
+    <div>
+      <h2>Sunucumuz yok, verin bize hiç gelmez</h2>
+      <p class="lead">Üyelik açmazsın. Uygulama hiçbir veri toplamaz, paylaşmaz ve satmaz.</p>
+      <p><a href="https://emreakdemir12.github.io/sayfara-gizlilik/">Gizlilik politikasını oku</a></p>
+    </div>
+    <div>
+      <ul class="safe">
+        <li><b>Albümdeki fotoğraflar</b><strong>AES-256 ile şifreli</strong><span>Gizli kodun ya da kurtarma kodunla açılır.</span></li>
+        <li><b>Kilitli notlar</b><strong>Kendi şifresiyle şifreli</strong><span>Şifreyi unutursan not açılamaz.</span></li>
+        <li><b>Diğer notlar</b><strong>Uygulama şifrelemez</strong><span>Telefonunun ekran kilidi korur.</span></li>
+      </ul>
+      <p class="warn">Gizli kodunu ve kurtarma kodunu birlikte kaybedersen fotoğraflarına biz de ulaşamayız.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="sorular">
+  <div class="in two">
+    <h2>Sorular</h2>
+    <div>
+      <details open><summary>Fotoğrafı ekleyince galerimden silinir mi?</summary><p>Kendiliğinden silinmez. Şifreleme bitince asıllarını silmek isteyip istemediğini sorar, kararı sen verirsin.</p></details>
+      <details><summary>Uygulamayı silersem ne olur?</summary><p>Notların ve albümün de silinir. Önce Ayarlar’dan şifreli yedek al.</p></details>
+      <details><summary>iCloud yedeğine girer mi?</summary><p>Telefonunun yedeği açıksa uygulamanın dosyaları girebilir. Albüm ve kilitli notlar orada da şifrelidir. Diğer notları uygulama şifrelemez.</p></details>
+      <details><summary>Kodumu siz görebilir misiniz?</summary><p>Hayır. Kodun saklanmaz. Yazarken yıldızla gizlemek için yalnızca ilk 4 karakterinin özeti telefonunda tutulur.</p></details>
+      <details><summary>Ücretli mi?</summary><p>Hayır, ücretsiz. Reklam ve üyelik de yok.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <svg class="big" aria-hidden="true"><use href="#isaret"/></svg>
+    <div>
+      <p class="name">Sayfara</p>
+      <a class="btn store" href="#">App Store’dan indir</a>
+      <p class="msg" role="status"></p>
+      <p>Bir sorun varsa yaz: <a href="mailto:sayfara.support@gmail.com">sayfara.support@gmail.com</a></p>
+      <p><a href="https://emreakdemir12.github.io/sayfara-gizlilik/">Gizlilik politikası</a></p>
+      <p class="small">Bu site çerez kullanmaz. Telefondaki notlar ve albüm örnektir.</p>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
